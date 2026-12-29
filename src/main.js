@@ -199,7 +199,8 @@ const ShaderRegistry = {
 		if (this.isWebGLDisabled()) {
 			const mockError = new Error('WebGL support disabled for testing');
 			mockError.name = 'shaderWebBackground.GlError';
-			wrappedConfig.onError(mockError, null);
+			// The library passes a canvas too, and the shaders' onError relies on it
+			wrappedConfig.onError(mockError, document.createElement('canvas'));
 			return;
 		}
 
