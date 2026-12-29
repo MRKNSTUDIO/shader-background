@@ -89,7 +89,9 @@ npx serve .
 ├── src/
 │   ├── shader-web-background.min.js            ← Core library
 │   ├── main.js                                 ← ShaderRegistry controller
-│   └── styles.css                              ← UI styling
+│   ├── styles.css                              ← UI styling
+│   ├── fonts.css, fonts/                       ← Local web fonts (OFL, no CDN)
+│   └── vendor/prism/                           ← Local Prism 1.30.0 (MIT): core + languages used
 ├── shaders/
 │   ├── gradient.js                             ← Simple single-pass
 │   ├── feedback-circle.js                      ← Two-pass with buffer

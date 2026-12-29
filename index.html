@@ -8,14 +8,13 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<link rel="icon" type="image/x-icon" href="favicon.ico">
 
-	<!-- Google Fonts -->
-	<link rel="stylesheet"
-		href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+	<!-- Local fonts -->
+	<link rel="stylesheet" href="src/fonts.css">
 
 	<link rel="stylesheet" href="src/styles.css">
 
 	<!-- Prism.js for code highlighting -->
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism-tomorrow.min.css">
+	<link rel="stylesheet" href="src/vendor/prism/prism-tomorrow.min.css">
 
 	<!--
     SHADER: Simple Gradient
@@ -1169,9 +1168,8 @@ uniforms: {
 	<!-- Main controller (defines ShaderRegistry) -->
 	<script src="src/main.js"></script>
 
-	<!-- Prism.js core + autoloader -->
-	<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+	<!-- Prism.js core + languages used here -->
+	<script src="src/vendor/prism/prism.min.js"></script>
 
 	<!-- Shader configuration scripts (must load after main.js) -->
 	<script src="shaders/gradient.js"></script>

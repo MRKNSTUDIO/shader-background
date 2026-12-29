@@ -6,13 +6,12 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Viewport-Aware Multi-Canvas Shaders</title>
 	<link rel="icon" type="image/x-icon" href="../favicon.ico">
-	<!-- Google Fonts -->
-	<link rel="stylesheet"
-		href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+	<!-- Local fonts -->
+	<link rel="stylesheet" href="../src/fonts.css">
 	<!-- Shared styles -->
 	<link rel="stylesheet" href="../src/styles.css">
 	<!-- Prism.js for code highlighting -->
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism-tomorrow.min.css">
+	<link rel="stylesheet" href="../src/vendor/prism/prism-tomorrow.min.css">
 
 	<style>
 		body {
@@ -208,9 +207,8 @@ iPhase: (gl, loc) => gl.uniform1f(loc, phaseOffsets[canvasId])</code></pre>
 	<!-- Shader library -->
 	<script src="../src/shader-web-background.min.js"></script>
 
-	<!-- Prism.js core + autoloader -->
-	<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+	<!-- Prism.js core + languages used here -->
+	<script src="../src/vendor/prism/prism.min.js"></script>
 
 	<script>
 		(function () {
