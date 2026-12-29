@@ -499,6 +499,54 @@ ol {
 	color: var(--status-warning);
 }
 
+.stats-row--total {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* On phones a floating box covers text and canvases: dock it as an opaque bar
+   that takes its own space at the end of the page. "body >" also beats the
+   .stats styles inside the examples. */
+@media (width < 900px) {
+	body > .stats {
+		position: sticky;
+		inset: auto 0 0;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: var(--space-l);
+		padding: var(--space-s) max(var(--space-m), env(safe-area-inset-right, 0px)) max(var(--space-s), env(safe-area-inset-bottom, 0px)) max(var(--space-m), env(safe-area-inset-left, 0px));
+		background: var(--bg-ultra-dark);
+		backdrop-filter: none;
+		border: 0;
+		border-top: var(--border-light);
+		border-radius: 0;
+	}
+
+	body > .stats .stats-title {
+		display: none;
+	}
+
+	body > .stats .stats-row {
+		margin: 0;
+		padding: 2px 0;
+		border: 0;
+	}
+
+	body > .stats #card-stats {
+		display: contents;
+	}
+
+	body > .stats .stats-row:has(+ #card-stats) {
+		grid-column: 1 / -1;
+	}
+
+	/* Keeps a focused button clear of the bar */
+	html:has(body > .stats) {
+		scroll-padding-bottom: 8rem;
+	}
+}
+
 /* ============================================
    SHADER SELECTOR (index.html)
    ============================================ */
