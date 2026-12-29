@@ -419,7 +419,8 @@ iPhase: (gl, loc) => gl.uniform1f(loc, phaseOffsets[canvasId])</code></pre>
 			}
 
 			// Cleanup on page unload
-			window.addEventListener('unload', () => {
+			window.addEventListener('pagehide', (event) => {
+				if (event.persisted) return; // kept in the back/forward cache, still needed
 				shaders.forEach(shader => {
 					if (shader.observer) {
 						shader.observer.disconnect();
