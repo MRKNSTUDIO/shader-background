@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Preview Shader Background</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: linear-gradient(100deg, #2a0f5e, #d9368b 50%, #ffb35c); }
+  canvas { display: block; inline-size: 100%; block-size: 100%; }
+</style>
+<script type="x-shader/x-fragment" id="flow">
+  precision highp float;
+  uniform vec2 iResolution;
+  uniform float iTime;
+  void main() {
+    vec2 p = gl_FragCoord.xy / iResolution.y * 1.5;
+    p.x *= .8;
+    for (float i = 1.; i < 5.; i++) {
+      p.x += .62 / i * sin(i * 1.7 * p.y + iTime * .55 + i);
+      p.y += .55 / i * cos(i * 1.4 * p.x + iTime * .4);
+    }
+    float a = .5 + .5 * sin(p.x * 1.6 + p.y), b = .5 + .5 * sin(p.y * 2.1 - iTime * .2);
+    vec3 c = mix(vec3(.10, .03, .30), vec3(.86, .16, .52), smoothstep(.1, .8, a));
+    c = mix(c, vec3(1., .70, .32), smoothstep(.45, 1., b) * a);
+    c = mix(c, vec3(.12, .45, .85), smoothstep(.6, 1., 1. - a) * b);
+    gl_FragColor = vec4(c, 1.);
+  }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+  // Stands still until the page around it says "play". Reduced motion: it never plays. Opened on its own: it plays.
+  // The library draws in every animation frame and has no pause, so this page holds its frames back while still.
+  var flow = (function () {
+    var on = false, held = null, extra = 3, time = 4, last = 0, reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    var frame = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = function (draw) {
+      if (on || extra-- > 0) return frame(draw);
+      held = draw;
+    };
+    function go() { if (held) { var draw = held; held = null; frame(draw); } }
+    function set(v) { on = v && !reduce.matches; if (on) go(); }
+    addEventListener("message", function (e) { if (e.source === parent) set(e.data === "play"); });
+    addEventListener("resize", function () { extra = 2; go(); });
+    if (parent === window) set(true);
+    return {
+      canvas: document.getElementById("c"),
+      onBeforeFrame: function () {
+        var now = performance.now();
+        if (on) time += Math.min(100, now - last) / 1000 * 1.4;
+        last = now;
+      },
+      shaders: { flow: { uniforms: {
+        iResolution: function (gl, loc, ctx) { gl.uniform2f(loc, ctx.width, ctx.height); },
+        iTime: function (gl, loc) { gl.uniform1f(loc, time); }
+      } } },
+      onError: function () {}   // no WebGL: the gradient behind the canvas stays
+    };
+  })();
+</script>
+<script src="src/shader-web-background.min.js"></script>
+<script>shaderWebBackground.shade(flow);</script>
+</body>
+</html>
