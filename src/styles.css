@@ -566,6 +566,32 @@ ol {
 	box-shadow: var(--box-shadow-m);
 }
 
+/* Way back to the overview (home-link.js), with a larger area to hit than its text */
+#shader-selector .home-link {
+	position: relative;
+	display: block;
+	width: fit-content;
+	margin-bottom: 2px;
+	color: var(--text-light-muted);
+	font-size: var(--text-xs);
+	text-decoration: none;
+}
+
+#shader-selector .home-link[hidden] {
+	display: none;
+}
+
+#shader-selector .home-link:hover {
+	color: var(--white);
+	text-decoration: underline;
+}
+
+#shader-selector .home-link::after {
+	content: "";
+	position: absolute;
+	inset: -14px -20px -2px;
+}
+
 .shader-selector-header {
 	display: flex;
 	justify-content: space-between;

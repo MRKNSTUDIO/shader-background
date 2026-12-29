@@ -108,6 +108,8 @@ npx serve .
 │   └── card-borders-experiment.html            ← Shader borders on cards
 ├── index.html                                  ← Main demo (shader source + UI)
 ├── README.md                                   ← Project documentation
+├── preview.html                                ← Moving picture for an overview page, plays on postMessage("play")
+├── home-link.js                                ← Shows "Alle Tools" only if an overview (tools-start.svg) lies one folder up
 └── favicon.ico                                 ← Site icon
 ```
 
