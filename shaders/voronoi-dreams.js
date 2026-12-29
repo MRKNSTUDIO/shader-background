@@ -155,7 +155,6 @@
 		}
 	},
 		'<strong>Voronoi Dreams</strong> ' +
-		'Claude Opus 4.5 Test: ' +
 		'Ethereal silk ribbons flowing through deep space. ' +
 		'Move your mouse to create a gravitational vortex that warps and swirls the fabric. ' +
 		'Fast movement intensifies the black hole-like distortion. ' +
